@@ -13,6 +13,19 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+  sql_runner:
+    image: postgres
+    container_name: sql_runner
+    restart: always
+    depends_on:
+      - go_db
+    volumes:
+      - ./scripts/init.sql:/scripts/init.sql
+      - ./scripts/run-sql.sh:/scripts/run-sql.sh
+    entrypoint: ["bash", "/scripts/run-sql.sh"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
   go_api:
     container_name: go_api
     image: go_api

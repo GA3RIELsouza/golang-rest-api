@@ -19,3 +19,14 @@
 > - [**Gin**](https://github.com/gin-gonic/gin) → Roteamento HTTP e tratamento de requisições  
 > - [**Zap**](https://github.com/uber-go/zap) → Logging estruturado e de alta performance  
 > - [**PGX**](https://github.com/jackc/pgx) → Driver PostgreSQL e pool de conexões  
+
+---
+
+> ## Docker setup
+> ```bash
+> docker build -t go_api .
+> ```
+>
+> ```bash
+> docker compose up -d
+> ```
